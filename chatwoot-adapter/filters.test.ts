@@ -22,6 +22,14 @@ test('inbound: Engine + not fromMe + has chatId; drops API, fromMe, and groups w
   assert.equal(shouldRelayInbound({ ...base, isGroup: true }, 'Engine', true), true);
 });
 
+test('inbound: drops unknown type (Meta system / e2e_notifications + unmapped WA types)', () => {
+  assert.equal(shouldRelayInbound({ ...base, type: 'unknown' }, 'Engine', true), false);
+  // other non-chat types should still relay; only 'unknown' is suppressed
+  assert.equal(shouldRelayInbound({ ...base, type: 'chat' }, 'Engine', true), true);
+  assert.equal(shouldRelayInbound({ ...base, type: 'image' }, 'Engine', true), true);
+  assert.equal(shouldRelayInbound({ ...base, type: 'voice' }, 'Engine', true), true);
+});
+
 test('own-outbound: Engine + fromMe + has chatId; drops inbound, API source, empty chatId, and groups when relayGroups=false', () => {
   const own = { ...base, fromMe: true } as const;
   assert.equal(shouldRelayOwn(own, 'Engine', true), true);

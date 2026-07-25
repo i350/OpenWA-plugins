@@ -3,7 +3,7 @@ import type { IncomingMessage } from '../types/openwa';
 // Relay only genuine engine-delivered inbound messages we didn't send ourselves. Groups are gated by
 // relayGroups. Pure — no ctx.
 export function shouldRelayInbound(msg: IncomingMessage, source: string, relayGroups: boolean): boolean {
-  return source === 'Engine' && !msg.fromMe && !!msg.chatId && (!msg.isGroup || relayGroups);
+  return source === 'Engine' && !msg.fromMe && !!msg.chatId && (!msg.isGroup || relayGroups) && msg.type !== 'unknown';
 }
 
 // Relay the account's OWN outbound sends (composed on a linked phone or via the OpenWA API) so the
